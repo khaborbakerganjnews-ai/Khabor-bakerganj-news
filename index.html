@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -467,6 +466,24 @@
                     </div>
                 </div>
 
+                <!-- গোল বৃত্তাকার (Circle) লোগো আপলোড ও হোমপেজ টগল -->
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                    <label class="block text-sm font-semibold text-gray-800"><i class="far fa-circle text-red-600 mr-1"></i> গোল বৃত্তাকার লোগো (ফটো কার্ড ও হোমপেজের জন্য)</label>
+                    <input type="file" id="settings-circle-logo-file" accept="image/*" onchange="previewCircleLogoImage(event)" class="hidden">
+                    <button type="button" onclick="triggerGalleryPicker('settings-circle-logo-file')" 
+                        class="w-full py-2 px-4 bg-white hover:bg-gray-100 border border-dashed border-red-400 rounded-lg text-xs font-bold text-red-700 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fas fa-circle-notch"></i> গোল লোগো ছবি নির্বাচন করুন
+                    </button>
+                    <div id="circle-logo-preview-wrap" class="hidden mt-2 flex items-center gap-3">
+                        <img id="circle-logo-preview-img" src="" class="h-14 w-14 rounded-full object-cover border-2 border-red-600 shadow">
+                        <button type="button" onclick="resetCircleLogo()" class="text-xs text-red-600 underline">গোল লোগো মুছে ফেলুন</button>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs font-bold text-gray-800 cursor-pointer pt-1">
+                        <input type="checkbox" id="settings-use-circle-home" class="w-4 h-4 accent-red-600 rounded">
+                        <span>হোমপেজের হেডারেও গোল লোগোটি দেখান</span>
+                    </label>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-1">পোর্টালের স্লোগান</label>
@@ -564,6 +581,10 @@
                         <button type="button" onclick="exportAllNewsBackup()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs">
                             <i class="fas fa-download"></i> সকল সংবাদের ব্যাকআপ (JSON)
                         </button>
+                        <input type="file" id="import-backup-file" accept=".json,application/json" onchange="importNewsBackup(event)" class="hidden">
+                        <button type="button" onclick="triggerGalleryPicker('import-backup-file')" class="bg-blue-700 hover:bg-blue-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs">
+                            <i class="fas fa-upload"></i> ব্যাকআপ আপলোড (JSON Restore)
+                        </button>
                         <button type="button" onclick="downloadNewsSitemap()" class="bg-slate-800 hover:bg-black text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs">
                             <i class="fas fa-sitemap"></i> গুগল নিউজ Sitemap.xml
                         </button>
@@ -655,26 +676,26 @@
                 <div class="flex items-center justify-between gap-2 mb-2">
                     <label for="pc-design-select" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5"><i class="fas fa-palette text-red-600"></i> ফটো কার্ড ডিজাইন (১–২০):</label>
                     <select id="pc-design-select" onchange="selectPhotoCardDesign(this.value)" class="text-xs font-bold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 focus:outline-none focus:border-red-600 max-w-[250px] sm:max-w-xs">
-                        <option value="1">১. খবর বাকেরগঞ্জ মূল লাল কার্ড ★</option>
-                        <option value="2">২. খবর বাকেরগঞ্জ সবুজ কার্ড ★</option>
-                        <option value="3">৩. সিনেম্যাটিক পোস্টার (কর্নার ব্যাজ)</option>
+                        <option value="1">১. রয়েল রেড ক্লাসিক (মূল লাল) ★</option>
+                        <option value="2">২. এমারেল্ড গ্রিন স্পেশাল (সবুজ) ★</option>
+                        <option value="3">৩. সিনেম্যাটিক ডার্ক পোস্টার</option>
                         <option value="4">৪. আর্ট-পেপার এডিটোরিয়াল</option>
-                        <option value="5">৫. ফ্রস্টেড গ্লাস ফ্লোটিং</option>
-                        <option value="6">৬. মিডনাইট গোল্ড স্টুডিও</option>
-                        <option value="7">৭. ডায়াগনাল স্ল্যাশ মডার্ন</option>
-                        <option value="8">৮. সাইড স্ট্রিপ ডিজিটাল বুলেটিন</option>
-                        <option value="9">৯. ম্যাগাজিন কভার (হেডলাইন উপরে)</option>
-                        <option value="10">১০. ডুয়াল-ব্লার পপ-আউট কার্ড</option>
-                        <option value="11">১১. স্পেশাল ব্রেকিং অ্যালার্ট</option>
+                        <option value="5">৫. ফ্রস্টেড গ্লাস মডার্ন</option>
+                        <option value="6">৬. সবুজ-লাল কোণা ক্লাসিক (আপনার ছবি) ★</option>
+                        <option value="7">৭. রয়েল নেভি ও গোল্ডেন রিবন</option>
+                        <option value="8">৮. ক্লিন হোয়াইট ও বাম রেড অ্যাকসেন্ট</option>
+                        <option value="9">৯. টিল ও সায়ান ফিউচার</option>
+                        <option value="10">১০. স্প্লিট ডুয়াল-প্যানেল (পাশাপাশি)</option>
+                        <option value="11">১১. টিভি লাইভ ব্রেকিং স্ক্রিন</option>
                         <option value="12">১২. উক্তি / বক্তব্য কার্ড (Quotation)</option>
-                        <option value="13">১৩. টিভি লাইভ নিউজ স্ক্রিন (TV Screen)</option>
-                        <option value="14">১৪. স্প্লিট ডুয়াল-প্যানেল (পাশাপাশি)</option>
-                        <option value="15">১৫. দৈনিক খবর বাকেরগঞ্জ পত্রিকা (প্রিন্ট লুক) ★</option>
-                        <option value="16">১৬. প্রথম আলো স্টাইল (বাম বক্স + ডান সংবাদ) ★</option>
-                        <option value="17">১৭. জনকণ্ঠ স্টাইল (লাল-কালো গম্ভীর পাতা) ★</option>
-                        <option value="18">১৮. বাংলাদেশ প্রতিদিন স্টাইল (পাশাপাশি কলাম) ★</option>
-                        <option value="19">১৯. কালের কণ্ঠ স্টাইল (রাজকীয় নীল-সোনালি) ★</option>
-                        <option value="20">২০. যুগান্তর স্টাইল (প্রথম পাতার বিশেষ সংখ্যা) ★</option>
+                        <option value="13">১৩. বেগুনি-ম্যাজেন্টা ফেস্টিভ</option>
+                        <option value="14">১৪. অরেঞ্জ-অ্যাম্বার ব্রেকিং অ্যালার্ট</option>
+                        <option value="15">১৫. ডায়াগনাল কাট (কোনাকুনি)</option>
+                        <option value="16">১৬. ডার্ক চারকোল ও রেড ফ্লোটিং বক্স</option>
+                        <option value="17">১৭. ম্যাগাজিন কভার (হেডলাইন উপরে)</option>
+                        <option value="18">১৮. স্কাই ব্লু ও হোয়াইট ফ্রেশ</option>
+                        <option value="19">১৯. সাইড স্ট্রিপ ডিজিটাল</option>
+                        <option value="20">২০. পোলারয়েড সফট ক্রিম ফ্রেম</option>
                     </select>
                 </div>
                 <div id="pc-design-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -683,21 +704,21 @@
                     <button type="button" data-design="3" onclick="selectPhotoCardDesign('3')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৩. সিনেম্যাটিক</button>
                     <button type="button" data-design="4" onclick="selectPhotoCardDesign('4')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৪. আর্ট পেপার</button>
                     <button type="button" data-design="5" onclick="selectPhotoCardDesign('5')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৫. ফ্রস্টেড গ্লাস</button>
-                    <button type="button" data-design="6" onclick="selectPhotoCardDesign('6')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৬. মিডনাইট গোল্ড</button>
-                    <button type="button" data-design="7" onclick="selectPhotoCardDesign('7')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৭. ডায়াগনাল কাট</button>
-                    <button type="button" data-design="8" onclick="selectPhotoCardDesign('8')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৮. সাইড স্ট্রিপ</button>
-                    <button type="button" data-design="9" onclick="selectPhotoCardDesign('9')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৯. ম্যাগাজিন কভার</button>
-                    <button type="button" data-design="10" onclick="selectPhotoCardDesign('10')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১০. ডুয়াল ব্লার পপ</button>
-                    <button type="button" data-design="11" onclick="selectPhotoCardDesign('11')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১১. স্পেশাল অ্যালার্ট</button>
+                    <button type="button" data-design="6" onclick="selectPhotoCardDesign('6')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-700 text-white border border-emerald-500">৬. সবুজ-লাল কোণা ★</button>
+                    <button type="button" data-design="7" onclick="selectPhotoCardDesign('7')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৭. নেভি গোল্ড</button>
+                    <button type="button" data-design="8" onclick="selectPhotoCardDesign('8')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৮. ক্লিন হোয়াইট</button>
+                    <button type="button" data-design="9" onclick="selectPhotoCardDesign('9')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">৯. টিল সায়ান</button>
+                    <button type="button" data-design="10" onclick="selectPhotoCardDesign('10')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১০. ডুয়াল প্যানেল</button>
+                    <button type="button" data-design="11" onclick="selectPhotoCardDesign('11')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১১. টিভি লাইভ</button>
                     <button type="button" data-design="12" onclick="selectPhotoCardDesign('12')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১২. উক্তি কার্ড</button>
-                    <button type="button" data-design="13" onclick="selectPhotoCardDesign('13')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৩. টিভি লাইভ</button>
-                    <button type="button" data-design="14" onclick="selectPhotoCardDesign('14')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৪. স্প্লিট প্যানেল</button>
-                    <button type="button" data-design="15" onclick="selectPhotoCardDesign('15')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400">১৫. দৈনিক পত্রিকা ★</button>
-                    <button type="button" data-design="16" onclick="selectPhotoCardDesign('16')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400">১৬. প্রথম আলো স্টাইল ★</button>
-                    <button type="button" data-design="17" onclick="selectPhotoCardDesign('17')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400">১৭. জনকণ্ঠ স্টাইল ★</button>
-                    <button type="button" data-design="18" onclick="selectPhotoCardDesign('18')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400">১৮. বিডি প্রতিদিন স্টাইল ★</button>
-                    <button type="button" data-design="19" onclick="selectPhotoCardDesign('19')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400">১৯. কালের কণ্ঠ স্টাইল ★</button>
-                    <button type="button" data-design="20" onclick="selectPhotoCardDesign('20')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400">২০. যুগান্তর স্টাইল ★</button>
+                    <button type="button" data-design="13" onclick="selectPhotoCardDesign('13')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৩. বেগুনি ফেস্টিভ</button>
+                    <button type="button" data-design="14" onclick="selectPhotoCardDesign('14')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৪. অরেঞ্জ অ্যালার্ট</button>
+                    <button type="button" data-design="15" onclick="selectPhotoCardDesign('15')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৫. ডায়াগনাল</button>
+                    <button type="button" data-design="16" onclick="selectPhotoCardDesign('16')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৬. ফ্লোটিং বক্স</button>
+                    <button type="button" data-design="17" onclick="selectPhotoCardDesign('17')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৭. ম্যাগাজিন কভার</button>
+                    <button type="button" data-design="18" onclick="selectPhotoCardDesign('18')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৮. স্কাই ফ্রেশ</button>
+                    <button type="button" data-design="19" onclick="selectPhotoCardDesign('19')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">১৯. সাইড স্ট্রিপ</button>
+                    <button type="button" data-design="20" onclick="selectPhotoCardDesign('20')" class="pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200">২০. পোলারয়েড</button>
                 </div>
             </div>
             
@@ -795,6 +816,8 @@
             address: "সদর রোড, বাকেরগঞ্জ, বরিশাল",
             email: "khaborbakerganj@gmail.com",
             customLogo: "",
+            circleLogo: "",
+            useCircleLogoHome: false,
             subAdmins: [],
             sponsorAds: [],
             eventActive: false,
@@ -808,6 +831,7 @@
         let savedAuthSession = null;
         let autoOpenedTargetId = null;
         let activeCustomLogoImage = null;
+        let activeCircleLogoImage = null;
 
         window.toggleDarkMode = function() {
             const isDark = document.body.classList.toggle('dark-reading-mode');
@@ -895,40 +919,40 @@
             document.getElementById('footer-editor').innerText = portalSettings.editor;
             document.getElementById('footer-address').innerText = portalSettings.address;
             document.getElementById('footer-email').innerText = portalSettings.email;
-            document.getElementById('settings-slogan').value = portalSettings.slogan;
-            document.getElementById('settings-editor').value = portalSettings.editor;
-            document.getElementById('settings-address').value = portalSettings.address;
-            document.getElementById('settings-email').value = portalSettings.email;
-            document.getElementById('settings-event-active').checked = Boolean(portalSettings.eventActive);
-            document.getElementById('settings-event-title').value = portalSettings.eventTitle || '';
-            document.getElementById('settings-event-sub').value = portalSettings.eventSub || '';
-            const pollInput = document.getElementById('settings-poll-question');
-            if (pollInput) pollInput.value = portalSettings.pollQuestion || '';
-            renderReaderPoll();
-
-            const eventBanner = document.getElementById('special-event-banner');
-            if (portalSettings.eventActive) {
-                eventBanner.classList.remove('hidden');
-                document.getElementById('special-event-title').innerText = portalSettings.eventTitle;
-                document.getElementById('special-event-sub').innerText = portalSettings.eventSub;
-            } else {
-                eventBanner.classList.add('hidden');
-            }
-            renderSponsorAds();
-
-            // FIX: Show ONLY uploaded logo in header (NO duplicate text/logo)
+            // FIX: Show uploaded logo(s) in header cleanly
             const logoContainer = document.getElementById('header-logo-container');
             const brandText = document.getElementById('header-brand-text');
+            if (portalSettings.circleLogo) {
+                const cImgEl = document.getElementById('circle-logo-preview-img');
+                if (cImgEl) cImgEl.src = portalSettings.circleLogo;
+                document.getElementById('circle-logo-preview-wrap')?.classList.remove('hidden');
+                const cImg = new Image();
+                cImg.onload = () => { activeCircleLogoImage = cImg; };
+                cImg.src = portalSettings.circleLogo;
+            } else {
+                activeCircleLogoImage = null;
+                document.getElementById('circle-logo-preview-wrap')?.classList.add('hidden');
+            }
+            const useCircleChk = document.getElementById('settings-use-circle-home');
+            if (useCircleChk) useCircleChk.checked = Boolean(portalSettings.useCircleLogoHome);
+
             if (portalSettings.customLogo) {
-                logoContainer.innerHTML = `<img src="${portalSettings.customLogo}" class="h-14 sm:h-16 w-auto max-w-[260px] object-contain">`;
-                if (brandText) brandText.classList.add('hidden');
-                document.getElementById('logo-preview-img').src = portalSettings.customLogo;
-                document.getElementById('logo-preview-wrap').classList.remove('hidden');
                 const img = new Image();
                 img.onload = () => { activeCustomLogoImage = img; };
                 img.src = portalSettings.customLogo;
+                document.getElementById('logo-preview-img').src = portalSettings.customLogo;
+                document.getElementById('logo-preview-wrap').classList.remove('hidden');
             } else {
                 activeCustomLogoImage = null;
+            }
+
+            if (portalSettings.useCircleLogoHome && portalSettings.circleLogo) {
+                logoContainer.innerHTML = `<img src="${portalSettings.circleLogo}" class="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover border-2 border-red-500 shadow-lg">`;
+                if (brandText) brandText.classList.remove('hidden');
+            } else if (portalSettings.customLogo) {
+                logoContainer.innerHTML = `<img src="${portalSettings.customLogo}" class="h-14 sm:h-16 w-auto max-w-[260px] object-contain">`;
+                if (brandText) brandText.classList.add('hidden');
+            } else {
                 if (brandText) brandText.classList.remove('hidden');
                 logoContainer.innerHTML = `
                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-red-600 p-0.5 bg-white shadow-lg flex items-center justify-center overflow-hidden">
@@ -1494,7 +1518,7 @@
             if (db && fbOps && !id.startsWith('kb-sample-')) { try { await fbOps.updateDoc(fbOps.doc(db, 'kb_articles', id), { comments: news.comments }); } catch (e) {} }
         };
 
-        let selectedNewsImageUrl = '', selectedLogoDataUrl = '';
+        let selectedNewsImageUrl = '', selectedLogoDataUrl = '', selectedCircleLogoDataUrl = '';
         window.triggerGalleryPicker = function(id) { const el = document.getElementById(id); if (el) { el.value = ''; el.click(); } };
 
         function compressImageToDataUrl(file, maxWidth = 1000, quality = 0.82, mimeType = 'image/jpeg') {
@@ -1549,8 +1573,24 @@
         };
         window.resetDefaultLogo = function() { selectedLogoDataUrl = 'DEFAULT'; document.getElementById('logo-preview-wrap').classList.add('hidden'); };
 
+        window.previewCircleLogoImage = async function(e) {
+            const f = e.target.files[0]; if (!f) return;
+            try {
+                const url = await compressImageToDataUrl(f, 320, 0.9, 'image/png');
+                selectedCircleLogoDataUrl = url;
+                document.getElementById('circle-logo-preview-img').src = url;
+                document.getElementById('circle-logo-preview-wrap').classList.remove('hidden');
+                const img = new Image();
+                img.onload = () => { activeCircleLogoImage = img; };
+                img.src = url;
+                showToast('গোল লোগো নির্বাচিত হয়েছে! সেটিংস সেভ করুন।');
+            } catch (err) { showToast('গোল লোগো লোড হয়নি!'); }
+        };
+        window.resetCircleLogo = function() { selectedCircleLogoDataUrl = 'CLEAR'; activeCircleLogoImage = null; document.getElementById('circle-logo-preview-wrap').classList.add('hidden'); };
+
         window.openAdminModal = function() {
-            document.getElementById('post-news-form').reset(); document.getElementById('edit-news-id').value = '';
+            document.getElementById('post-news-form').reset();
+            document.getElementById('edit-news-id').value = '';
             clearSelectedImage();
             const active = getActiveSession();
             document.getElementById('admin-password-wrapper').classList.toggle('hidden', Boolean(active));
@@ -1628,7 +1668,7 @@
 
         let pendingAdBannerUrl = '';
         window.openSettingsModal = function() {
-            selectedLogoDataUrl = ''; pendingAdBannerUrl = ''; cancelEditSubAdmin();
+            selectedLogoDataUrl = ''; selectedCircleLogoDataUrl = ''; pendingAdBannerUrl = ''; cancelEditSubAdmin();
             const active = getActiveSession();
             document.getElementById('settings-password-wrapper').classList.toggle('hidden', Boolean(active && active.role === 'super'));
             renderStaffList(); renderAnalyticsDashboard(); renderAdminAdList();
@@ -1669,6 +1709,36 @@
             const a = document.createElement('a');
             a.href = URL.createObjectURL(new Blob([JSON.stringify(allNews, null, 2)], { type: 'application/json' }));
             a.download = `KhaborBakerganj-Backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+            showToast('সকল সংবাদের ব্যাকআপ ডাউনলোড হয়েছে!');
+        };
+        window.importNewsBackup = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!Array.isArray(parsed)) return showToast('সঠিক JSON ব্যাকআপ ফাইল নির্বাচন করুন!');
+                const existingIds = new Set(allNews.map(n => n.id));
+                let addedCount = 0;
+                parsed.forEach(item => {
+                    if (item && item.title && !existingIds.has(item.id)) {
+                        const cleanItem = { ...item, id: item.id || ('kb-restored-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)) };
+                        allNews.push(cleanItem);
+                        existingIds.add(cleanItem.id);
+                        addedCount++;
+                        if (db && fbOps && !String(cleanItem.id).startsWith('kb-sample-')) {
+                            try { fbOps.setDoc(fbOps.doc(db, 'kb_articles', String(cleanItem.id)), cleanItem, { merge: true }); } catch (err) {}
+                        }
+                    }
+                });
+                allNews.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                saveLocalNews(allNews);
+                updateBreakingTicker();
+                renderNews();
+                showToast(`${toBnNum(addedCount)} টি সংবাদ সফলভাবে রিস্টোর হয়েছে!`);
+            } catch (err) {
+                showToast('ব্যাকআপ ফাইলটি পড়া যায়নি! সঠিক JSON দিন।');
+            }
         };
         window.downloadNewsSitemap = function() {
             const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${allNews.map(n => `<url><loc>${getExactArticleUrl(n.id)}</loc></url>`).join('')}</urlset>`;
@@ -1705,17 +1775,20 @@
             e.preventDefault();
             const active = getActiveSession();
             if (!(active && active.role === 'super') && document.getElementById('settings-current-pass').value.trim() !== portalSettings.adminPass) return showToast('ভুল পাসওয়ার্ড! (ডিফল্ট: 2424)');
-            const np = document.getElementById('settings-new-pass').value.trim(); if (np) portalSettings.adminPass = np;
-            portalSettings.slogan = document.getElementById('settings-slogan').value.trim() || portalSettings.slogan;
-            portalSettings.editor = document.getElementById('settings-editor').value.trim() || portalSettings.editor;
-            portalSettings.address = document.getElementById('settings-address').value.trim() || portalSettings.address;
-            portalSettings.email = document.getElementById('settings-email').value.trim() || portalSettings.email;
-            portalSettings.pollQuestion = document.getElementById('settings-poll-question').value.trim() || portalSettings.pollQuestion;
-            portalSettings.eventActive = document.getElementById('settings-event-active').checked;
-            portalSettings.eventTitle = document.getElementById('settings-event-title').value.trim();
-            portalSettings.eventSub = document.getElementById('settings-event-sub').value.trim();
+            const np = document.getElementById('settings-new-pass')?.value.trim(); if (np) portalSettings.adminPass = np;
+            portalSettings.slogan = document.getElementById('settings-slogan')?.value.trim() || portalSettings.slogan;
+            portalSettings.editor = document.getElementById('settings-editor')?.value.trim() || portalSettings.editor;
+            portalSettings.address = document.getElementById('settings-address')?.value.trim() || portalSettings.address;
+            portalSettings.email = document.getElementById('settings-email')?.value.trim() || portalSettings.email;
+            portalSettings.pollQuestion = document.getElementById('settings-poll-question')?.value.trim() || portalSettings.pollQuestion;
+            portalSettings.eventActive = Boolean(document.getElementById('settings-event-active')?.checked);
+            portalSettings.eventTitle = document.getElementById('settings-event-title')?.value.trim() || portalSettings.eventTitle;
+            portalSettings.eventSub = document.getElementById('settings-event-sub')?.value.trim() || portalSettings.eventSub;
+            portalSettings.useCircleLogoHome = Boolean(document.getElementById('settings-use-circle-home')?.checked);
             if (selectedLogoDataUrl === 'DEFAULT') portalSettings.customLogo = '';
             else if (selectedLogoDataUrl) portalSettings.customLogo = selectedLogoDataUrl;
+            if (selectedCircleLogoDataUrl === 'CLEAR') portalSettings.circleLogo = '';
+            else if (selectedCircleLogoDataUrl) portalSettings.circleLogo = selectedCircleLogoDataUrl;
             localStorage.setItem('kb_portal_settings', JSON.stringify(portalSettings));
             saveAuthSession({ role: 'super', pass: portalSettings.adminPass, name: 'মাস্টার অ্যাডমিন' });
             applySettingsToUI();
@@ -1723,7 +1796,7 @@
             const btn = document.getElementById('save-settings-btn');
             if (btn) btn.innerText = '✓ সেটিংস সেভ হয়েছে!';
             showToast('পোর্টালের সকল সেটিংস সফলভাবে সেভ হয়েছে!');
-            setTimeout(() => { if (btn) btn.innerText = 'সেটিংস সেভ করুন'; closeSettingsModal(); }, 900);
+            setTimeout(() => { if (btn) btn.innerText = 'সেটিংস সেভ করুন'; closeSettingsModal(); }, 1000);
         };
 
         // Press ID Card Generator
@@ -1767,7 +1840,11 @@
             document.getElementById('pc-design-select').value = String(selectedPhotoCardDesign);
             document.querySelectorAll('.pc-design-pill').forEach(p => {
                 const pd = Number(p.getAttribute('data-design'));
-                p.className = pd === selectedPhotoCardDesign ? 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-600 text-white' : (pd >= 15 ? 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-amber-100 text-amber-950 border border-amber-400' : 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200');
+                p.className = pd === selectedPhotoCardDesign
+                    ? 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-600 text-white'
+                    : (pd === 6 ? 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-red-700 text-white border border-emerald-500'
+                    : (pd === 2 ? 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-emerald-700 text-white'
+                    : 'pc-design-pill px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 bg-white text-slate-700 border border-slate-200'));
             });
             redrawActivePhotoCard();
         };
@@ -1811,28 +1888,143 @@
         }
 
         function drawFittedImage(ctx, img, x, y, w, h, z = 1, py = 0) {
-            if (!img) { ctx.fillStyle = '#1e293b'; ctx.fillRect(x, y, w, h); return; }
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, w, h);
+            ctx.clip();
+            if (!img) { ctx.fillStyle = '#1e293b'; ctx.fillRect(x, y, w, h); ctx.restore(); return; }
+            // স্বয়ংক্রিয় ফুল-ফ্রেম ও ফেস-সেফ (Top-Aligned) ফিট: কোনো কালো ধোঁয়াশা ছাড়াই পুরো জায়গা জুড়ে বসবে এবং মাথা কাটবে না
             const sc = Math.max(w / img.width, h / img.height) * z;
-            ctx.drawImage(img, x + (w - img.width * sc) / 2, y + (h - img.height * sc) / 2 + py, img.width * sc, img.height * sc);
+            const dw = img.width * sc;
+            const dh = img.height * sc;
+            ctx.drawImage(img, x + (w - dw) / 2, y + py, dw, dh);
+            ctx.restore();
+        }
+
+        function drawWhiteHeaderStrip(ctx, W, h, dateStr, cat) {
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, h);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(0, h - 2, W, 2);
+
+            // বামে ক্যাটাগরি ব্যাজ
+            if (cat) {
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.roundRect(26, Math.round((h - 34) / 2), 150, 34, 17);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 18px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(cat, 101, Math.round(h / 2) + 6);
+            }
+
+            // মাঝখানে মেইন ডার্ক লোগো (সাদা ব্যাকগ্রাউন্ডে স্পষ্টভাবে ফুটে উঠবে)
+            if (activeCustomLogoImage) {
+                const lr = Math.min(260 / activeCustomLogoImage.width, (h - 14) / activeCustomLogoImage.height);
+                const lw = activeCustomLogoImage.width * lr;
+                const lh = activeCustomLogoImage.height * lr;
+                ctx.drawImage(activeCustomLogoImage, (W - lw) / 2, (h - lh) / 2, lw, lh);
+            } else {
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 46px "Galada", serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ', W / 2, Math.round(h / 2) + 15);
+            }
+
+            // ডানে তারিখ
+            if (dateStr) {
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 20px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(dateStr, W - 26, Math.round(h / 2) + 7);
+            }
+            ctx.restore();
+        }
+
+        function drawCircleLogoBadge(ctx, cx, cy, r) {
+            ctx.save();
+            // বাইরের সাদা ও লাল রিং
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+            ctx.stroke();
+
+            if (activeCircleLogoImage) {
+                // আপলোড করা গোল লোগো ক্লিপ ও ড্র
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.clip();
+                const sc = Math.max((r * 2) / activeCircleLogoImage.width, (r * 2) / activeCircleLogoImage.height);
+                const dw = activeCircleLogoImage.width * sc;
+                const dh = activeCircleLogoImage.height * sc;
+                ctx.drawImage(activeCircleLogoImage, cx - dw / 2, cy - dh / 2, dw, dh);
+            } else {
+                // ডিফল্ট লাল-সাদা গোল ব্যাজ (খবর বাকেরগঞ্জ)
+                ctx.fillStyle = '#991b1b';
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `bold ${Math.round(r * 0.95)}px "Galada", "Tiro Bangla", serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('খ', cx, cy + 2);
+            }
+            ctx.restore();
         }
 
         function drawHeadline(ctx, text, cx, topY, maxW, lineH, fontSize, color) {
-            ctx.fillStyle = color; ctx.font = `bold ${fontSize}px "Tiro Bangla", "Hind Siliguri", serif`; ctx.textAlign = 'center';
-            const words = String(text || '').trim().split(/\s+/);
-            let line = '', y = topY, count = 0;
-            for (const w of words) {
-                const test = line ? `${line} ${w}` : w;
-                if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, cx, y); line = w; y += lineH; count++; if (count >= 2) break; }
-                else line = test;
+            const raw = String(text || '').trim();
+            if (!raw) return;
+            let fs = fontSize;
+            let lines = [];
+            const wrapText = (size) => {
+                ctx.font = `bold ${size}px "Tiro Bangla", "Hind Siliguri", serif`;
+                const words = raw.split(/\s+/);
+                const out = [];
+                let cur = '';
+                for (const w of words) {
+                    const test = cur ? `${cur} ${w}` : w;
+                    if (ctx.measureText(test).width > maxW && cur) {
+                        out.push(cur);
+                        cur = w;
+                    } else {
+                        cur = test;
+                    }
+                }
+                if (cur) out.push(cur);
+                return out;
+            };
+            lines = wrapText(fs);
+            // লেখা বড় হলে স্বয়ংক্রিয়ভাবে ফন্ট সাইজ ছোট করে ২ লাইনে আনার চেষ্টা (না হলে সর্বোচ্চ ৩ লাইন)
+            while (lines.length > 2 && fs > 30) {
+                fs -= 2;
+                lines = wrapText(fs);
             }
-            if (line) ctx.fillText(line, cx, y);
+            if (lines.length > 3) lines = lines.slice(0, 3);
+            const actualLineH = Math.round(fs * 1.28);
+            ctx.fillStyle = color;
+            ctx.font = `bold ${fs}px "Tiro Bangla", "Hind Siliguri", serif`;
+            ctx.textAlign = 'center';
+            const totalH = (lines.length - 1) * actualLineH;
+            let startY = topY + (lines.length === 1 ? 18 : 0) - Math.min(totalH * 0.08, 10);
+            lines.forEach((ln, idx) => {
+                ctx.fillText(ln, cx, startY + idx * actualLineH);
+            });
         }
 
         window.redrawActivePhotoCard = function() {
             const canvas = document.getElementById('photocard-canvas'); if (!canvas || !activeCardNews) return;
             const ctx = canvas.getContext('2d');
-            const d = selectedPhotoCardDesign, isPaper = d >= 15 && d <= 20;
-            const stripH = activeCardAdImage ? 130 : 0, baseH = isPaper ? 1520 : 1080;
+            const d = selectedPhotoCardDesign;
+            const stripH = activeCardAdImage ? 130 : 0, baseH = 1080;
             const W = 1080, H = baseH;
             canvas.width = W; canvas.height = baseH + stripH;
 
@@ -1850,372 +2042,592 @@
                 const g = ctx.createLinearGradient(0, 0, 0, H);
                 g.addColorStop(0, '#991b1b'); g.addColorStop(1, '#7f1d1d');
                 ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-                drawKBLogoClean(ctx, 48, 28, 260, 80, true);
-                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(42, 122, W - 84, 570, [14, 120, 14, 120]); ctx.fill(); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 48, 128, W - 96, 558, z, py); ctx.restore();
-                drawHeadline(ctx, title, W / 2, 768, W - 120, 64, 50, '#ffffff');
-                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(W / 2 - 220, 895, 440, 74, 18); ctx.fill();
-                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('বিস্তারিত কমেন্টে ⌄', W / 2, 945);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(42, 120, W - 84, 616, [14, 120, 14, 120]); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 48, 126, W - 96, 604, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 736, 40);
+                drawHeadline(ctx, title, W / 2, 818, W - 120, 58, 46, '#ffffff');
+                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(W / 2 - 210, 922, 420, 58, 18); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('বিস্তারিত কমেন্টে ⌄', W / 2, 961);
                 ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 1005, W, 75);
-                ctx.fillStyle = '#111827'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif';
+                ctx.fillStyle = '#111827'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif';
                 ctx.textAlign = 'left'; ctx.fillText(dateStr, 42, 1052);
                 ctx.textAlign = 'right'; ctx.fillText('খবর বাকেরগঞ্জ', W - 42, 1052);
             } else if (d === 2) {
-                // ২. খবর বাকেরগঞ্জ সবুজ কার্ড (স্মার্ট ক্লিন ডিজাইন — হলুদ বর্ডার বাদ, উপরে লোগো বাদ)
+                // ২. খবর বাকেরগঞ্জ সবুজ কার্ড
                 const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-                bgGrad.addColorStop(0, '#022c22');
-                bgGrad.addColorStop(0.25, '#064e3b');
-                bgGrad.addColorStop(0.65, '#065f46');
-                bgGrad.addColorStop(1, '#022c22');
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, W, H);
-
-                // Smart dot-matrix world map / international news vibe
-                ctx.save();
-                ctx.fillStyle = 'rgba(110, 231, 183, 0.16)';
-                for (let my = 14; my < 100; my += 10) {
-                    for (let mx = 220; mx < W - 360; mx += 10) {
-                        if (Math.sin(mx * 0.035) * Math.cos(my * 0.09) > 0.08) {
-                            ctx.beginPath();
-                            ctx.arc(mx, my, 2, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
-                    }
-                }
-                for (let my = 695; my < 825; my += 10) {
-                    for (let mx = 24; mx < W - 24; mx += 10) {
-                        if (mx > 300 && mx < 780) continue;
-                        if (Math.sin(mx * 0.03) * Math.cos(my * 0.065) > 0.02) {
-                            ctx.beginPath();
-                            ctx.arc(mx, my, 2.1, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
-                    }
-                }
-                ctx.restore();
-
-                // Top-left clean category pill (no duplicate logo on top)
-                ctx.save();
-                ctx.fillStyle = '#dc2626';
-                ctx.beginPath();
-                ctx.roundRect(32, 24, 170, 44, 22);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 22px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(cat, 117, 54);
-                ctx.restore();
-
-                // Top-right calendar icon + vertical bar + white date pill
-                ctx.save();
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(W - 355, 25, 40, 40);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(W - 355, 25, 40, 10);
-                for (let r = 0; r < 2; r++) {
-                    for (let c = 0; c < 3; c++) {
-                        ctx.fillRect(W - 349 + c * 10, 41 + r * 9, 5, 5);
-                    }
-                }
-                ctx.fillRect(W - 296, 22, 2.5, 46);
-
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.roundRect(W - 276, 23, 244, 44, 22);
-                ctx.fill();
-                ctx.fillStyle = '#064e3b';
-                ctx.font = 'bold 20px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(dateStr, W - 154, 52);
-                ctx.restore();
-
-                // Clean white rounded photo frame (NO yellow border)
-                const fx = 28, fy = 90, fw = W - 56, fh = 555;
-                ctx.save();
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.roundRect(fx, fy, fw, fh, 30);
-                ctx.fill();
-                ctx.clip();
-                drawFittedImage(ctx, activeCardImage, fx + 5, fy + 5, fw - 10, fh - 10, z, py);
-                ctx.restore();
-
-                // Subtle sleek divider line above center logo
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                ctx.fillRect(32, 668, W - 64, 2);
-
-                // Single Center Brand Logo (no shadow/box)
-                if (activeCustomLogoImage) {
-                    const lr = Math.min(340 / activeCustomLogoImage.width, 118 / activeCustomLogoImage.height);
-                    const lw = activeCustomLogoImage.width * lr;
-                    const lh = activeCustomLogoImage.height * lr;
-                    ctx.drawImage(activeCustomLogoImage, (W - lw) / 2, 682 + (118 - lh) / 2, lw, lh);
-                } else {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 74px "Galada", serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('খবর বাকেরগঞ্জ', W / 2, 766);
-                }
-
-                // Larger, cleaner bottom white headline box with red border
-                const bx = 26, by = 816, bw = W - 52, bh = 212;
-                ctx.save();
-                ctx.fillStyle = '#ffffff';
-                ctx.strokeStyle = '#dc2626';
-                ctx.lineWidth = 8;
-                ctx.beginPath();
-                ctx.roundRect(bx, by, bw, bh, 26);
-                ctx.fill();
-                ctx.stroke();
-                ctx.restore();
-
-                drawHeadline(ctx, title, W / 2, 898, bw - 60, 62, 46, '#0f172a');
-
-                // Minimal bottom bar
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                ctx.font = 'bold 20px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, 1060);
+                bgGrad.addColorStop(0, '#022c22'); bgGrad.addColorStop(0.5, '#064e3b'); bgGrad.addColorStop(1, '#022c22');
+                ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                const fx = 28, fy = 120, fw = W - 56, fh = 630;
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 30); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, fx + 5, fy + 5, fw - 10, fh - 10, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 750, 42);
+                const bx = 26, by = 788, bw = W - 52, bh = 230;
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 8;
+                ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 26); ctx.fill(); ctx.stroke(); ctx.restore();
+                drawHeadline(ctx, title, W / 2, 875, bw - 60, 58, 44, '#0f172a');
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, 1054);
             } else if (d === 3) {
-                // ৩. সিনেম্যাটিক পোস্টার (কর্নার ব্যাজ)
+                // ৩. সিনেম্যাটিক পোস্টার
                 ctx.fillStyle = '#0c0a09'; ctx.fillRect(0, 0, W, H);
-                drawFittedImage(ctx, activeCardImage, 36, 36, W - 72, 680, z, py);
-                const cinGrad = ctx.createLinearGradient(0, 470, 0, H - 36);
-                cinGrad.addColorStop(0, 'rgba(12, 10, 9, 0)');
-                cinGrad.addColorStop(0.35, 'rgba(12, 10, 9, 0.88)');
-                cinGrad.addColorStop(1, 'rgba(12, 10, 9, 1)');
-                ctx.fillStyle = cinGrad; ctx.fillRect(36, 470, W - 72, H - 506);
-                ctx.save(); ctx.fillStyle = 'rgba(12, 10, 9, 0.88)'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
-                ctx.beginPath(); ctx.roundRect(54, 52, 340, 88, 18); ctx.fill(); ctx.stroke();
-                drawKBLogoClean(ctx, 78, 60, 290, 70, true); ctx.restore();
-                ctx.save(); ctx.fillStyle = 'rgba(12, 10, 9, 0.88)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)'; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.roundRect(W - 350, 52, 296, 88, 18); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(W - 266, 63, 128, 28, 14); ctx.fill();
-                ctx.fillStyle = '#fff'; ctx.font = 'bold 16px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(cat, W - 202, 82);
-                ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
-                ctx.fillText(dateStr, W - 202, 122); ctx.restore();
-                drawHeadline(ctx, title, W / 2, 745, W - 140, 68, 52, '#f59e0b');
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; ctx.beginPath(); ctx.roundRect(54, H - 72, W - 108, 46, 23); ctx.fill();
+                drawFittedImage(ctx, activeCardImage, 36, 114, W - 72, 666, z, py);
+                const cinGrad = ctx.createLinearGradient(0, 540, 0, H - 36);
+                cinGrad.addColorStop(0, 'rgba(12,10,9,0)'); cinGrad.addColorStop(0.42, 'rgba(12,10,9,0.9)'); cinGrad.addColorStop(1, '#0c0a09');
+                ctx.fillStyle = cinGrad; ctx.fillRect(36, 540, W - 72, H - 576);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                drawCircleLogoBadge(ctx, W / 2, 765, 40);
+                drawHeadline(ctx, title, W / 2, 845, W - 140, 60, 48, '#f59e0b');
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.beginPath(); ctx.roundRect(54, H - 70, W - 108, 44, 22); ctx.fill();
                 ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 42);
+                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 41);
             } else if (d === 4) {
                 // ৪. আর্ট-পেপার এডিটোরিয়াল
                 ctx.fillStyle = '#f7f3eb'; ctx.fillRect(0, 0, W, H);
-                ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2.5; ctx.strokeRect(40, 40, W - 80, H - 80);
-                drawKBLogoClean(ctx, 68, 56, 270, 72, false);
-                ctx.fillStyle = '#57534e'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
-                ctx.fillText(`${cat} • ${dateStr}`, W - 68, 102);
-                drawFittedImage(ctx, activeCardImage, 68, 136, W - 136, 495, z, py);
-                drawHeadline(ctx, title, W / 2, 735, W - 140, 68, 50, '#1c1917');
-                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(68, H - 86, W - 136, 46, 23); ctx.fill();
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2.5; ctx.strokeRect(40, 120, W - 80, H - 160);
+                drawFittedImage(ctx, activeCardImage, 58, 138, W - 116, 594, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 732, 40);
+                drawHeadline(ctx, title, W / 2, 818, W - 140, 60, 46, '#1c1917');
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(68, H - 82, W - 136, 44, 22); ctx.fill();
                 ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে', W / 2, H - 56);
+                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে', W / 2, H - 53);
             } else if (d === 5) {
                 // ৫. ফ্রস্টেড গ্লাস ফ্লোটিং
                 ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
                 if (activeCardImage) { ctx.save(); ctx.filter = 'blur(32px) brightness(0.55) saturate(1.3)'; ctx.drawImage(activeCardImage, -40, -40, W + 80, H + 80); ctx.restore(); }
-                ctx.save(); ctx.fillStyle = 'rgba(15, 23, 42, 0.56)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)'; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.roundRect(50, 48, W - 100, H - 142, 30); ctx.fill(); ctx.stroke(); ctx.restore();
-                drawKBLogoClean(ctx, 82, 64, 260, 70, true);
-                ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 19px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
-                ctx.fillText(dateStr, W - 82, 108);
-                ctx.save(); ctx.beginPath(); ctx.roundRect(76, 144, W - 152, 465, 22); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 76, 144, W - 152, 465, z, py); ctx.restore();
-                drawHeadline(ctx, title, W / 2, 725, W - 156, 66, 50, '#38bdf8');
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
-                ctx.beginPath(); ctx.roundRect(54, H - 72, W - 108, 46, 23); ctx.fill(); ctx.stroke();
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.save(); ctx.fillStyle = 'rgba(15, 23, 42, 0.62)'; ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(44, 122, W - 88, H - 208, 30); ctx.fill(); ctx.stroke(); ctx.restore();
+                ctx.save(); ctx.beginPath(); ctx.roundRect(66, 144, W - 132, 576, 22); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 66, 144, W - 132, 576, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 720, 40);
+                drawHeadline(ctx, title, W / 2, 808, W - 156, 60, 46, '#38bdf8');
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.roundRect(54, H - 70, W - 108, 44, 22); ctx.fill(); ctx.stroke();
                 ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 42);
+                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 41);
             } else if (d === 6) {
-                // ৬. মিডনাইট গোল্ড স্টুডিও
-                const grad = ctx.createLinearGradient(0, 0, W, H); grad.addColorStop(0, '#020617'); grad.addColorStop(1, '#172554');
-                ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-                drawKBLogoClean(ctx, 56, 30, 260, 70, true);
-                ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
-                ctx.fillText(dateStr, W - 56, 76);
-                ctx.save(); ctx.beginPath(); ctx.roundRect(54, 114, W - 108, 505, 20); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 54, 114, W - 108, 505, z, py); ctx.restore();
-                ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(54, 114, W - 108, 505, 20); ctx.stroke();
-                drawHeadline(ctx, title, W / 2, 735, W - 130, 68, 52, '#fbbf24');
-                ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.roundRect(54, H - 74, W - 108, 48, 24); ctx.fill();
-                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`${cat} • বিস্তারিত কমেন্টে • খবর বাকেরগঞ্জ`, W / 2, H - 43);
+                // ৬. আপনার দেওয়া ছবির (225227.jpg) হুবহু নিখুঁত ডিজাইন
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#990000'; ctx.fillRect(0, 440, W, H - 440);
+                // Top-left green triangle & top-right red triangle
+                ctx.fillStyle = '#16a34a';
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(160, 0); ctx.lineTo(0, 128); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 160, 0); ctx.lineTo(W, 128); ctx.closePath(); ctx.fill();
+                // Center main dark logo on white header
+                if (activeCustomLogoImage) {
+                    const lr = Math.min(340 / activeCustomLogoImage.width, 108 / activeCustomLogoImage.height);
+                    const lw = activeCustomLogoImage.width * lr;
+                    const lh = activeCustomLogoImage.height * lr;
+                    ctx.drawImage(activeCustomLogoImage, (W - lw) / 2, 16 + (108 - lh) / 2, lw, lh);
+                } else {
+                    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 74px "Galada", serif'; ctx.textAlign = 'center';
+                    ctx.fillText('খবর বাকেরগঞ্জ', W / 2, 92);
+                }
+                // Date on the left
+                ctx.fillStyle = '#111827'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left';
+                ctx.fillText(dateStr, 44, 152);
+                // Golden bordered photo frame (আরও বড় করা হয়েছে)
+                ctx.fillStyle = '#f59e0b'; ctx.fillRect(34, 166, W - 68, 594);
+                drawFittedImage(ctx, activeCardImage, 42, 174, W - 84, 578, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 760, 40);
+                // Big crisp white headline (safe distance below photo)
+                drawHeadline(ctx, title, W / 2, 855, W - 96, 60, 48, '#ffffff');
+                // Larger bottom white box: বিস্তারিত কমেন্টে..
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 998, 380, 56, 12); ctx.fill();
+                ctx.fillStyle = '#111827'; ctx.font = 'bold 30px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1036);
             } else if (d === 7) {
-                // ৭. ডায়াগনাল স্ল্যাশ মডার্ন
-                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-                drawFittedImage(ctx, activeCardImage, 0, 0, W, 640, z, py);
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.85)'; ctx.beginPath(); ctx.roundRect(38, 30, 310, 74, 18); ctx.fill();
-                drawKBLogoClean(ctx, 56, 36, 270, 62, true);
-                ctx.save(); ctx.beginPath(); ctx.moveTo(0, 545); ctx.lineTo(W, 635); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-                ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
-                ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 545); ctx.lineTo(W, 635); ctx.stroke();
-                drawHeadline(ctx, title, W / 2, 745, W - 140, 68, 52, '#0f172a');
-                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(54, H - 72, W - 108, 46, 23); ctx.fill();
-                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`${dateStr} • ${cat} • খবর বাকেরগঞ্জ`, W / 2, H - 42);
+                // ৭. রয়েল নেভি ও গোল্ডেন রিবন
+                const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1e3a8a');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = '#fbbf24'; ctx.fillRect(38, 122, W - 76, 622);
+                drawFittedImage(ctx, activeCardImage, 44, 128, W - 88, 610, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 744, 42);
+                drawHeadline(ctx, title, W / 2, 838, W - 120, 60, 48, '#fde047');
+                ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
             } else if (d === 8) {
-                // ৮. সাইড স্ট্রিপ ডিজিটাল বুলেটিন
+                // ৮. ক্লিন হোয়াইট ও বাম রেড অ্যাকসেন্ট
                 ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 86, H);
-                ctx.fillStyle = '#dc2626'; ctx.fillRect(86, 0, 10, H);
-                ctx.save(); ctx.translate(45, H / 2); ctx.rotate(-Math.PI / 2);
-                ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`খবর বাকেরগঞ্জ • ${cat} • ${dateStr}`, 0, 0); ctx.restore();
-                drawKBLogoClean(ctx, 130, 30, 260, 72, false);
-                ctx.save(); ctx.beginPath(); ctx.roundRect(128, 120, W - 180, 505, 18); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 128, 120, W - 180, 505, z, py); ctx.restore();
-                drawHeadline(ctx, title, 592, 745, W - 210, 68, 50, '#0f172a');
-                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(128, H - 72, W - 180, 46, 23); ctx.fill();
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে', 592, H - 42);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(34, 122, 14, 620);
+                drawFittedImage(ctx, activeCardImage, 58, 122, W - 92, 620, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 742, 40);
+                drawHeadline(ctx, title, W / 2, 836, W - 110, 60, 46, '#0f172a');
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(W / 2 - 200, 992, 400, 56, 28); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1029);
             } else if (d === 9) {
-                // ৯. ম্যাগাজিন কভার (হেডলাইন উপরে)
-                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, W, 14);
-                drawKBLogoClean(ctx, W / 2 - 140, 28, 280, 72, false);
-                ctx.fillStyle = '#64748b'; ctx.font = 'bold 19px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`${cat} • ${dateStr}`, W / 2, 126);
-                drawHeadline(ctx, title, W / 2, 225, W - 120, 68, 54, '#0f172a');
-                ctx.save(); ctx.beginPath(); ctx.roundRect(54, 420, W - 108, 560, 22); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 54, 420, W - 108, 560, z, py); ctx.restore();
-                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(54, H - 72, W - 108, 46, 23); ctx.fill();
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 42);
+                // ৯. টিল ও সায়ান ফিউচার
+                const tg = ctx.createLinearGradient(0, 0, W, H); tg.addColorStop(0, '#042f2e'); tg.addColorStop(1, '#0e7490');
+                ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.save(); ctx.beginPath(); ctx.roundRect(40, 122, W - 80, 620, 32); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 40, 122, W - 80, 620, z, py); ctx.restore();
+                ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(40, 122, W - 80, 620, 32); ctx.stroke();
+                drawCircleLogoBadge(ctx, W / 2, 742, 40);
+                drawHeadline(ctx, title, W / 2, 836, W - 110, 60, 46, '#ffffff');
+                ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#042f2e'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
             } else if (d === 10) {
-                // ১০. ডুয়াল-ব্লার পপ-আউট কার্ড
-                ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, W, H);
-                if (activeCardImage) { ctx.save(); ctx.filter = 'blur(26px) brightness(0.45)'; ctx.drawImage(activeCardImage, -30, -30, W + 60, H + 60); ctx.restore(); }
-                drawKBLogoClean(ctx, 56, 28, 260, 70, true);
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 19px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
-                ctx.fillText(dateStr, W - 56, 76);
-                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(44, 470, W - 88, H - 514, 28); ctx.fill();
-                ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
-                ctx.beginPath(); ctx.roundRect(74, 114, W - 148, 480, 22); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 74, 114, W - 148, 480, z, py); ctx.restore();
-                drawHeadline(ctx, title, W / 2, 710, W - 145, 68, 52, '#0f172a');
-                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(74, H - 92, W - 148, 46, 23); ctx.fill();
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`${cat} • খবর বাকেরগঞ্জ`, W / 2, H - 62);
+                // ১০. স্প্লিট ডুয়াল-প্যানেল (পাশাপাশি)
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 450, 104, W - 450, H - 168, z, py);
+                ctx.fillStyle = '#991b1b'; ctx.fillRect(0, 104, 450, H - 168);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                drawCircleLogoBadge(ctx, 450, 520, 44);
+                drawHeadline(ctx, title, 220, 380, 375, 58, 44, '#fde047');
+                ctx.fillStyle = '#fbbf24'; ctx.fillRect(0, H - 64, W, 64);
+                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে..', W / 2, H - 23);
             } else if (d === 11) {
-                // ১১. স্পেশাল ব্রেকিং অ্যালার্ট
-                const ag = ctx.createLinearGradient(0, 0, W, H);
-                ag.addColorStop(0, '#7f1d1d'); ag.addColorStop(0.5, '#450a0a'); ag.addColorStop(1, '#090d16');
-                ctx.fillStyle = ag; ctx.fillRect(0, 0, W, H);
-                drawKBLogoClean(ctx, 56, 28, 260, 72, true);
-                ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.roundRect(W - 350, 42, 296, 42, 21); ctx.fill();
-                ctx.fillStyle = '#0f172a'; ctx.font = '900 19px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`⚡ ${cat} • ${dateStr}`, W - 202, 69);
-                ctx.save(); ctx.beginPath(); ctx.roundRect(54, 114, W - 108, 495, 20); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, 54, 114, W - 108, 495, z, py); ctx.restore();
-                drawHeadline(ctx, title, W / 2, 735, W - 130, 68, 52, '#fde047');
-                ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.roundRect(54, H - 72, W - 108, 46, 23); ctx.fill();
-                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('বিস্তারিত কমেন্টে • খবর বাকেরগঞ্জ', W / 2, H - 42);
+                // ১১. টিভি লাইভ ব্রেকিং স্ক্রিন
+                ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 0, 104, W, H - 320, z, py);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(36, 128, 140, 44, 10); ctx.fill();
+                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(62, 150, 7, 0, Math.PI * 2); ctx.fill();
+                ctx.font = '900 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('LIVE', 80, 158);
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, H - 216, W, 152);
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, H - 216, W, 8);
+                drawCircleLogoBadge(ctx, W / 2, H - 216, 38);
+                drawHeadline(ctx, title, W / 2, H - 140, W - 90, 56, 44, '#0f172a');
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, H - 64, W, 64);
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে..', W / 2, H - 23);
             } else if (d === 12) {
                 // ১২. উক্তি / বক্তব্য কার্ড (Quotation)
                 const qg = ctx.createLinearGradient(0, 0, W, H); qg.addColorStop(0, '#0f172a'); qg.addColorStop(1, '#1e293b');
                 ctx.fillStyle = qg; ctx.fillRect(0, 0, W, H);
-                drawKBLogoClean(ctx, W / 2 - 140, 28, 280, 72, true);
-                ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 19px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(dateStr, W / 2, 128);
-                ctx.fillStyle = 'rgba(220,38,38,0.35)'; ctx.font = '900 180px serif'; ctx.fillText('“', 120, 300);
-                ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 275, 115, 0, Math.PI * 2); ctx.clip();
-                drawFittedImage(ctx, activeCardImage, W / 2 - 115, 160, 230, 230, z, py); ctx.restore();
-                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(W / 2, 275, 118, 0, Math.PI * 2); ctx.stroke();
-                drawHeadline(ctx, `“${title}”`, W / 2, 510, W - 140, 72, 52, '#fbbf24');
-                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 880, 380, 42, 21); ctx.fill();
-                ctx.fillStyle = '#fff'; ctx.font = 'bold 21px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(activeCardNews.reporter || 'খবর বাকেরগঞ্জ প্রতিবেদন', W / 2, 908);
-            } else if (d === 13) {
-                // ১৩. টিভি লাইভ নিউজ স্ক্রিন
-                ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, W, H);
-                drawFittedImage(ctx, activeCardImage, 0, 0, W, H - 240, z, py);
-                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(42, 40, 145, 48, 10); ctx.fill();
-                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(68, 64, 8, 0, Math.PI * 2); ctx.fill();
-                ctx.font = '900 24px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('LIVE', 86, 73);
-                ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
-                ctx.beginPath(); ctx.roundRect(W - 350, 36, 308, 84, 14); ctx.fill(); ctx.stroke();
-                drawKBLogoClean(ctx, W - 328, 44, 265, 68, true);
-                const chyronY = H - 310;
-                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, chyronY, 240, 44);
-                ctx.fillStyle = '#fff'; ctx.font = '900 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(cat, 120, chyronY + 30);
-                ctx.fillStyle = '#0f172a'; ctx.fillRect(240, chyronY, W - 240, 44);
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'right';
-                ctx.fillText(`${dateStr}   `, W - 24, chyronY + 29);
-                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, chyronY + 44, W, 196);
-                drawHeadline(ctx, title, W / 2, chyronY + 118, W - 90, 62, 48, '#0f172a');
-                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, H - 70, W, 70);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = 'rgba(220,38,38,0.4)'; ctx.font = '900 180px serif'; ctx.textAlign = 'left'; ctx.fillText('“', 70, 320);
+                ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 370, 195, 0, Math.PI * 2); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, W / 2 - 195, 175, 390, 390, z, py); ctx.restore();
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W / 2, 370, 198, 0, Math.PI * 2); ctx.stroke();
+                drawCircleLogoBadge(ctx, W / 2 + 150, 520, 36);
+                drawHeadline(ctx, `“${title}”`, W / 2, 650, W - 120, 62, 46, '#fbbf24');
+                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(W / 2 - 210, 965, 420, 52, 26); ctx.fill();
                 ctx.fillStyle = '#fff'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 26);
+                ctx.fillText(activeCardNews.reporter || 'বিস্তারিত কমেন্টে..', W / 2, 999);
+            } else if (d === 13) {
+                // ১৩. বেগুনি-ম্যাজেন্টা ফেস্টিভ
+                const pg = ctx.createLinearGradient(0, 0, W, H); pg.addColorStop(0, '#581c87'); pg.addColorStop(0.55, '#be185d'); pg.addColorStop(1, '#1e3a8a');
+                ctx.fillStyle = pg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(40, 120, W - 80, 624, 34); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 46, 126, W - 92, 612, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 744, 40);
+                drawHeadline(ctx, title, W / 2, 836, W - 110, 60, 46, '#ffffff');
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#581c87'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
             } else if (d === 14) {
-                // ১৪. স্প্লিট ডুয়াল-প্যানেল (পাশাপাশি)
+                // ১৪. অরেঞ্জ-অ্যাম্বার ব্রেকিং অ্যালার্ট
+                ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = '#f97316'; ctx.fillRect(0, 104, W, 10);
+                ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 4; ctx.strokeRect(30, 126, W - 60, H - 156);
+                drawFittedImage(ctx, activeCardImage, 44, 140, W - 88, 602, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 742, 40);
+                drawHeadline(ctx, title, W / 2, 834, W - 120, 60, 46, '#fde047');
+                ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 990, 380, 54, 14); ctx.fill();
+                ctx.fillStyle = '#09090b'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1026);
+            } else if (d === 15) {
+                // ১৫. ডায়াগনাল কাট (কোনাকুনি)
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 0, 104, W, 646, z, py);
+                ctx.save(); ctx.beginPath(); ctx.moveTo(0, 665); ctx.lineTo(W, 740); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+                ctx.fillStyle = '#1e3a8a'; ctx.fill(); ctx.restore();
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 665); ctx.lineTo(W, 740); ctx.stroke();
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                drawCircleLogoBadge(ctx, W / 2, 702, 40);
+                drawHeadline(ctx, title, W / 2, 828, W - 110, 60, 46, '#ffffff');
+                ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, H - 60, W, 60);
+                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে.. • খবর বাকেরগঞ্জ', W / 2, H - 22);
+            } else if (d === 16) {
+                // ১৬. ডার্ক চারকোল ও রেড ফ্লোটিং বক্স
+                ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                drawFittedImage(ctx, activeCardImage, 38, 122, W - 76, 616, z, py);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(44, 744, W - 88, 240, 22); ctx.fill();
+                drawCircleLogoBadge(ctx, W / 2, 744, 40);
+                drawHeadline(ctx, title, W / 2, 838, W - 130, 58, 46, '#ffffff');
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 998, 380, 52, 12); ctx.fill();
+                ctx.fillStyle = '#18181b'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1033);
+            } else if (d === 17) {
+                // ১৭. ম্যাগাজিন কভার (হেডলাইন উপরে)
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                drawHeadline(ctx, title, W / 2, 178, W - 100, 56, 46, '#0f172a');
+                ctx.save(); ctx.beginPath(); ctx.roundRect(40, 342, W - 80, 646, 22); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 40, 342, W - 80, 646, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 342, 40);
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, H - 64, W, 64);
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে.. • খবর বাকেরগঞ্জ', W / 2, H - 23);
+            } else if (d === 18) {
+                // ১৮. স্কাই ব্লু ও হোয়াইট ফ্রেশ
+                const sg = ctx.createLinearGradient(0, 0, 0, H); sg.addColorStop(0, '#e0f2fe'); sg.addColorStop(1, '#bae6fd');
+                ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 104, W, 6);
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(36, 122, W - 72, 622, 26); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 42, 128, W - 84, 610, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 744, 40);
+                drawHeadline(ctx, title, W / 2, 836, W - 110, 60, 46, '#0c4a6e');
+                ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
+            } else if (d === 19) {
+                // ১৯. সাইড স্ট্রিপ ডিজিটাল
+                ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 104, 82, H - 104);
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(82, 104, 10, H - 104);
+                ctx.save(); ctx.translate(44, H / 2 + 40); ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText(`খবর বাকেরগঞ্জ • ${cat} • ${dateStr}`, 0, 0); ctx.restore();
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.save(); ctx.beginPath(); ctx.roundRect(116, 124, W - 152, 618, 18); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 116, 124, W - 152, 618, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, 580, 742, 40);
+                drawHeadline(ctx, title, 580, 834, W - 200, 60, 44, '#0f172a');
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(380, 992, 400, 54, 27); ctx.fill();
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', 580, 1028);
+            } else {
+                // ২০. পোলারয়েড সফট ক্রিম ফ্রেম
+                ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 104, dateStr, cat);
+                ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 24;
+                ctx.beginPath(); ctx.roundRect(48, 124, W - 96, 888, 16); ctx.fill(); ctx.shadowBlur = 0;
+                drawFittedImage(ctx, activeCardImage, 74, 148, W - 148, 598, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 746, 42);
+                drawHeadline(ctx, title, W / 2, 838, W - 180, 58, 44, '#1f2937');
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 998, 380, 52, 12); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1033);
+            }
+            if (lines.length > 4) lines = lines.slice(0, 4);
+            const actualLineH = Math.round(fs * 1.32);
+            ctx.fillStyle = color;
+            ctx.font = `bold ${fs}px "Tiro Bangla", "Hind Siliguri", serif`;
+            ctx.textAlign = 'center';
+            const totalH = (lines.length - 1) * actualLineH;
+            let startY = topY - Math.min(totalH * 0.15, 22);
+            lines.forEach((ln, idx) => {
+                ctx.fillText(ln, cx, startY + idx * actualLineH);
+            });
+        }
+
+        window.redrawActivePhotoCard = function() {
+            const canvas = document.getElementById('photocard-canvas'); if (!canvas || !activeCardNews) return;
+            const ctx = canvas.getContext('2d');
+            const d = selectedPhotoCardDesign;
+            const stripH = activeCardAdImage ? 130 : 0, baseH = 1080;
+            const W = 1080, H = baseH;
+            canvas.width = W; canvas.height = baseH + stripH;
+
+            const z = Number(document.getElementById('pc-img-zoom')?.value || 100) / 100;
+            const py = Number(document.getElementById('pc-img-pan-y')?.value || 0);
+            document.getElementById('pc-zoom-val').innerText = `${toBnNum(Math.round(z*100))}%`;
+            document.getElementById('pc-pan-val').innerText = toBnNum(py);
+
+            const title = document.getElementById('pc-edit-title').value.trim() || activeCardNews.title;
+            const dateStr = document.getElementById('pc-edit-date').value.trim();
+            const cat = activeCardNews.category || 'বাকেরগঞ্জ';
+            const sponsor = (document.getElementById('pc-edit-sponsor')?.value || '').trim();
+
+            if (d === 1) {
+                const g = ctx.createLinearGradient(0, 0, 0, H);
+                g.addColorStop(0, '#991b1b'); g.addColorStop(1, '#7f1d1d');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(38, 92, W - 76, 650, [14, 110, 14, 110]); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 44, 98, W - 88, 638, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 742, 40);
+                drawHeadline(ctx, title, W / 2, 836, W - 120, 56, 44, '#ffffff');
+                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(W / 2 - 210, 938, 420, 52, 18); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('বিস্তারিত কমেন্টে ⌄', W / 2, 974);
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 1008, W, 72);
+                ctx.fillStyle = '#111827'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif';
+                ctx.textAlign = 'left'; ctx.fillText(dateStr, 42, 1052);
+                ctx.textAlign = 'right'; ctx.fillText('খবর বাকেরগঞ্জ', W - 42, 1052);
+            } else if (d === 2) {
+                // ২. খবর বাকেরগঞ্জ সবুজ কার্ড
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+                bgGrad.addColorStop(0, '#022c22'); bgGrad.addColorStop(0.5, '#064e3b'); bgGrad.addColorStop(1, '#022c22');
+                ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                const fx = 28, fy = 94, fw = W - 56, fh = 656;
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, 28); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, fx + 5, fy + 5, fw - 10, fh - 10, z, py); ctx.restore();
+                const bx = 26, by = 784, bw = W - 52, bh = 234;
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 8;
+                ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 24); ctx.fill(); ctx.stroke(); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, by, 40);
+                drawHeadline(ctx, title, W / 2, 886, bw - 60, 54, 44, '#0f172a');
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, 1054);
+            } else if (d === 3) {
+                // ৩. সিনেম্যাটিক পোস্টার
+                ctx.fillStyle = '#0c0a09'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 32, 90, W - 64, 672, z, py);
+                const cinGrad = ctx.createLinearGradient(0, 580, 0, H - 36);
+                cinGrad.addColorStop(0, 'rgba(12,10,9,0)'); cinGrad.addColorStop(0.42, 'rgba(12,10,9,0.9)'); cinGrad.addColorStop(1, '#0c0a09');
+                ctx.fillStyle = cinGrad; ctx.fillRect(32, 580, W - 64, H - 616);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                drawCircleLogoBadge(ctx, W / 2, 762, 40);
+                drawHeadline(ctx, title, W / 2, 862, W - 130, 56, 44, '#f59e0b');
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.beginPath(); ctx.roundRect(54, H - 68, W - 108, 44, 22); ctx.fill();
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 39);
+            } else if (d === 4) {
+                // ৪. আর্ট-পেপার এডিটোরিয়াল
+                ctx.fillStyle = '#f7f3eb'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2.5; ctx.strokeRect(36, 94, W - 72, H - 130);
+                drawFittedImage(ctx, activeCardImage, 52, 110, W - 104, 636, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 746, 40);
+                drawHeadline(ctx, title, W / 2, 846, W - 130, 56, 44, '#1c1917');
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(68, H - 80, W - 136, 44, 22); ctx.fill();
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে', W / 2, H - 51);
+            } else if (d === 5) {
+                // ৫. ফ্রস্টেড গ্লাস ফ্লোটিং
                 ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
-                drawFittedImage(ctx, activeCardImage, 470, 0, W - 470, H - 90, z, py);
-                ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(540, 0); ctx.lineTo(460, H); ctx.lineTo(0, H); ctx.closePath();
-                const sg = ctx.createLinearGradient(0, 0, 0, H); sg.addColorStop(0, '#991b1b'); sg.addColorStop(0.55, '#7f1d1d'); sg.addColorStop(1, '#111827');
-                ctx.fillStyle = sg; ctx.fill(); ctx.restore();
-                drawKBLogoClean(ctx, 48, 36, 300, 74, true);
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(dateStr, 250, 140);
-                ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.roundRect(145, 166, 190, 34, 17); ctx.fill();
-                ctx.fillStyle = '#fff'; ctx.font = 'bold 18px "Hind Siliguri", sans-serif'; ctx.fillText(cat, 240, 189);
-                drawHeadline(ctx, title, 235, 360, 400, 68, 48, '#fde047');
-                ctx.fillStyle = '#fbbf24'; ctx.fillRect(0, H - 72, W, 72);
-                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 28);
-            } else if (isPaper) {
-                // ১৫–২০: পূর্ণাঙ্গ দৈনিক পত্রিকার পাতা (জনপ্রবাহ২৪ স্টাইলের সবগুলো)
-                ctx.fillStyle = d === 16 ? '#ffffff' : (d === 19 ? '#f3f6fa' : (d === 20 ? '#fbf7f0' : '#f7f3e8'));
-                ctx.fillRect(0, 0, W, H);
-                ctx.strokeStyle = d === 19 ? '#1e3a8a' : (d === 18 ? '#dc2626' : '#111827');
-                ctx.lineWidth = 4; ctx.strokeRect(24, 24, W - 48, H - 48);
-
-                const hdrBg = d === 16 ? '#ffffff' : (d === 19 ? '#1e3a8a' : (d === 18 ? '#dc2626' : (d === 17 || d === 20 ? '#b91c1c' : '#f7f3e8')));
-                ctx.fillStyle = hdrBg; ctx.fillRect(36, 36, W - 72, 146);
-                ctx.fillStyle = (d === 16 || d === 15) ? '#0f172a' : '#ffffff';
-                ctx.font = 'bold 88px "Galada", "Tiro Bangla", serif'; ctx.textAlign = 'center';
-                ctx.fillText('খবর বাকেরগঞ্জ', W / 2, 134);
-
-                ctx.fillStyle = '#111827'; ctx.fillRect(36, 190, W - 72, 3); ctx.fillRect(36, 230, W - 72, 2);
-                ctx.font = 'bold 19px "Hind Siliguri", sans-serif';
-                ctx.textAlign = 'left'; ctx.fillText(dateStr, 48, 217);
-                ctx.textAlign = 'center'; ctx.fillText('বরিশাল সংস্করণ', W / 2, 217);
-                ctx.textAlign = 'right'; ctx.fillText(`${cat} • প্রথম পাতা`, W - 48, 217);
-
-                drawHeadline(ctx, title, W / 2, 300, W - 110, 68, 54, d === 19 ? '#1e3a8a' : '#b91c1c');
-                const subCap = (document.getElementById('pc-edit-caption')?.value || `${cat} বিষয়ক বিশেষ প্রতিবেদন`).trim();
-                ctx.fillStyle = d === 19 ? '#1e3a8a' : '#065f46';
-                ctx.beginPath(); ctx.roundRect(44, 412, W - 88, 46, 23); ctx.fill();
-                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 23px "Tiro Bangla", serif'; ctx.textAlign = 'center';
-                ctx.fillText(subCap.slice(0, 68), W / 2, 443);
-
-                drawFittedImage(ctx, activeCardImage, 44, 472, W - 88, 475, z, py);
-                ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(44, 472, W - 88, 475);
-
-                const bodyWords = (document.getElementById('pc-edit-excerpt')?.value || activeCardNews.content || '').trim().split(/\s+/);
-                const numCols = d === 16 || d === 18 ? 2 : 3;
-                const colGap = 24, colW = (W - 88 - colGap * (numCols - 1)) / numCols;
-                ctx.fillStyle = '#1f2937'; ctx.font = '22px "Tiro Bangla", serif'; ctx.textAlign = 'left';
-                let ln = '', yy = 995, col = 0;
-                for (const w of bodyWords) {
-                    const t = ln ? `${ln} ${w}` : w;
-                    if (ctx.measureText(t).width > colW) {
-                        ctx.fillText(ln, 44 + col * (colW + colGap), yy);
-                        ln = w; yy += 33;
-                        if (yy > H - 96) { col++; yy = 995; if (col >= numCols) break; }
-                    } else ln = t;
+                if (activeCardImage) { ctx.save(); ctx.filter = 'blur(32px) brightness(0.55) saturate(1.3)'; ctx.drawImage(activeCardImage, -40, -40, W + 80, H + 80); ctx.restore(); }
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.save(); ctx.fillStyle = 'rgba(15, 23, 42, 0.62)'; ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(40, 96, W - 80, H - 180, 28); ctx.fill(); ctx.stroke(); ctx.restore();
+                ctx.save(); ctx.beginPath(); ctx.roundRect(58, 114, W - 116, 626, 20); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 58, 114, W - 116, 626, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 740, 40);
+                drawHeadline(ctx, title, W / 2, 840, W - 140, 56, 44, '#38bdf8');
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.roundRect(54, H - 68, W - 108, 44, 22); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 20px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • সত্যের সন্ধানে নির্ভীক', W / 2, H - 39);
+            } else if (d === 6) {
+                // ৬. আপনার দেওয়া ছবির (225227.jpg) হুবহু নিখুঁত ডিজাইন
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#990000'; ctx.fillRect(0, 420, W, H - 420);
+                // Top-left green triangle & top-right red triangle
+                ctx.fillStyle = '#16a34a';
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(140, 0); ctx.lineTo(0, 96); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 140, 0); ctx.lineTo(W, 96); ctx.closePath(); ctx.fill();
+                // Center main dark logo on compact white header
+                if (activeCustomLogoImage) {
+                    const lr = Math.min(280 / activeCustomLogoImage.width, 72 / activeCustomLogoImage.height);
+                    const lw = activeCustomLogoImage.width * lr;
+                    const lh = activeCustomLogoImage.height * lr;
+                    ctx.drawImage(activeCustomLogoImage, (W - lw) / 2, 8 + (72 - lh) / 2, lw, lh);
+                } else {
+                    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 56px "Galada", serif'; ctx.textAlign = 'center';
+                    ctx.fillText('খবর বাকেরগঞ্জ', W / 2, 62);
                 }
-                if (ln && col < numCols) ctx.fillText(ln, 44 + col * (colW + colGap), yy);
-
-                ctx.fillStyle = d === 19 ? '#1e3a8a' : '#0f172a'; ctx.fillRect(36, H - 72, W - 72, 36);
-                ctx.fillStyle = '#fde047'; ctx.font = 'bold 18px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(`সম্পাদক ও প্রকাশক: ${portalSettings.editor}  •  খবর বাকেরগঞ্জ`, W / 2, H - 48);
+                // Date on the left
+                ctx.fillStyle = '#111827'; ctx.font = 'bold 22px "Hind Siliguri", sans-serif'; ctx.textAlign = 'left';
+                ctx.fillText(dateStr, 42, 92);
+                // Golden bordered photo frame
+                ctx.fillStyle = '#f59e0b'; ctx.fillRect(30, 102, W - 60, 658);
+                drawFittedImage(ctx, activeCardImage, 38, 110, W - 76, 642, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 760, 40);
+                // Big crisp white headline (safe distance below circle logo)
+                drawHeadline(ctx, title, W / 2, 862, W - 96, 56, 44, '#ffffff');
+                // Larger bottom white box: বিস্তারিত কমেন্টে..
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 998, 380, 56, 12); ctx.fill();
+                ctx.fillStyle = '#111827'; ctx.font = 'bold 30px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1036);
+            } else if (d === 7) {
+                // ৭. রয়েল নেভি ও গোল্ডেন রিবন
+                const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1e3a8a');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = '#fbbf24'; ctx.fillRect(34, 94, W - 68, 656);
+                drawFittedImage(ctx, activeCardImage, 40, 100, W - 80, 644, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 750, 42);
+                drawHeadline(ctx, title, W / 2, 856, W - 120, 56, 44, '#fde047');
+                ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
+            } else if (d === 8) {
+                // ৮. ক্লিন হোয়াইট ও বাম রেড অ্যাকসেন্ট
+                ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(30, 94, 14, 654);
+                drawFittedImage(ctx, activeCardImage, 54, 94, W - 84, 654, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 748, 40);
+                drawHeadline(ctx, title, W / 2, 852, W - 110, 56, 44, '#0f172a');
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(W / 2 - 200, 992, 400, 56, 28); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1029);
+            } else if (d === 9) {
+                // ৯. টিল ও সায়ান ফিউচার
+                const tg = ctx.createLinearGradient(0, 0, W, H); tg.addColorStop(0, '#042f2e'); tg.addColorStop(1, '#0e7490');
+                ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.save(); ctx.beginPath(); ctx.roundRect(36, 94, W - 72, 654, 30); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 36, 94, W - 72, 654, z, py); ctx.restore();
+                ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(36, 94, W - 72, 654, 30); ctx.stroke();
+                drawCircleLogoBadge(ctx, W / 2, 748, 40);
+                drawHeadline(ctx, title, W / 2, 852, W - 110, 56, 44, '#ffffff');
+                ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#042f2e'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
+            } else if (d === 10) {
+                // ১০. স্প্লিট ডুয়াল-প্যানেল (পাশাপাশি)
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 440, 80, W - 440, H - 144, z, py);
+                ctx.fillStyle = '#991b1b'; ctx.fillRect(0, 80, 440, H - 144);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                drawCircleLogoBadge(ctx, 440, 520, 42);
+                drawHeadline(ctx, title, 195, 380, 325, 56, 40, '#fde047');
+                ctx.fillStyle = '#fbbf24'; ctx.fillRect(0, H - 64, W, 64);
+                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে..', W / 2, H - 23);
+            } else if (d === 11) {
+                // ১১. টিভি লাইভ ব্রেকিং স্ক্রিন
+                ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 0, 80, W, H - 306, z, py);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(36, 104, 140, 44, 10); ctx.fill();
+                ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(62, 126, 7, 0, Math.PI * 2); ctx.fill();
+                ctx.font = '900 22px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('LIVE', 80, 134);
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, H - 226, W, 162);
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, H - 226, W, 8);
+                drawCircleLogoBadge(ctx, W / 2, H - 226, 40);
+                drawHeadline(ctx, title, W / 2, H - 122, W - 90, 54, 42, '#0f172a');
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(0, H - 64, W, 64);
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('খবর বাকেরগঞ্জ • বিস্তারিত কমেন্টে..', W / 2, H - 23);
+            } else if (d === 12) {
+                // ১২. উক্তি / বক্তব্য কার্ড (Quotation)
+                const qg = ctx.createLinearGradient(0, 0, W, H); qg.addColorStop(0, '#0f172a'); qg.addColorStop(1, '#1e293b');
+                ctx.fillStyle = qg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = 'rgba(220,38,38,0.4)'; ctx.font = '900 180px serif'; ctx.textAlign = 'left'; ctx.fillText('“', 70, 300);
+                ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 355, 215, 0, Math.PI * 2); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, W / 2 - 215, 140, 430, 430, z, py); ctx.restore();
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(W / 2, 355, 218, 0, Math.PI * 2); ctx.stroke();
+                drawCircleLogoBadge(ctx, W / 2, 573, 40);
+                drawHeadline(ctx, `“${title}”`, W / 2, 682, W - 120, 58, 44, '#fbbf24');
+                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(W / 2 - 210, 965, 420, 52, 26); ctx.fill();
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText(activeCardNews.reporter || 'বিস্তারিত কমেন্টে..', W / 2, 999);
+            } else if (d === 13) {
+                // ১৩. বেগুনি-ম্যাজেন্টা ফেস্টিভ
+                const pg = ctx.createLinearGradient(0, 0, W, H); pg.addColorStop(0, '#581c87'); pg.addColorStop(0.55, '#be185d'); pg.addColorStop(1, '#1e3a8a');
+                ctx.fillStyle = pg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(36, 94, W - 72, 656, 32); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 42, 100, W - 84, 644, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 750, 40);
+                drawHeadline(ctx, title, W / 2, 854, W - 110, 56, 44, '#ffffff');
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#581c87'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
+            } else if (d === 14) {
+                // ১৪. অরেঞ্জ-অ্যাম্বার ব্রেকিং অ্যালার্ট
+                ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = '#f97316'; ctx.fillRect(0, 80, W, 8);
+                ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 4; ctx.strokeRect(26, 98, W - 52, H - 126);
+                drawFittedImage(ctx, activeCardImage, 38, 110, W - 76, 640, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 750, 40);
+                drawHeadline(ctx, title, W / 2, 854, W - 120, 56, 44, '#fde047');
+                ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 990, 380, 54, 14); ctx.fill();
+                ctx.fillStyle = '#09090b'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1026);
+            } else if (d === 15) {
+                // ১৫. ডায়াগনাল কাট (কোনাকুনি)
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                drawFittedImage(ctx, activeCardImage, 0, 80, W, 670, z, py);
+                ctx.save(); ctx.beginPath(); ctx.moveTo(0, 685); ctx.lineTo(W, 750); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+                ctx.fillStyle = '#1e3a8a'; ctx.fill(); ctx.restore();
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 685); ctx.lineTo(W, 750); ctx.stroke();
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                drawCircleLogoBadge(ctx, W / 2, 718, 40);
+                drawHeadline(ctx, title, W / 2, 846, W - 110, 56, 44, '#ffffff');
+                ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, H - 60, W, 60);
+                ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে.. • খবর বাকেরগঞ্জ', W / 2, H - 22);
+            } else if (d === 16) {
+                // ১৬. ডার্ক চারকোল ও রেড ফ্লোটিং বক্স
+                ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                drawFittedImage(ctx, activeCardImage, 34, 94, W - 68, 650, z, py);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(40, 750, W - 80, 234, 20); ctx.fill();
+                drawCircleLogoBadge(ctx, W / 2, 750, 40);
+                drawHeadline(ctx, title, W / 2, 856, W - 130, 56, 44, '#ffffff');
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 998, 380, 52, 12); ctx.fill();
+                ctx.fillStyle = '#18181b'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1033);
+            } else if (d === 17) {
+                // ১৭. ম্যাগাজিন কভার (হেডলাইন উপরে)
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                drawHeadline(ctx, title, W / 2, 142, W - 100, 52, 42, '#0f172a');
+                ctx.save(); ctx.beginPath(); ctx.roundRect(36, 326, W - 72, 669, 22); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 36, 326, W - 72, 669, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 326, 40);
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, H - 64, W, 64);
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে.. • খবর বাকেরগঞ্জ', W / 2, H - 23);
+            } else if (d === 18) {
+                // ১৮. স্কাই ব্লু ও হোয়াইট ফ্রেশ
+                const sg = ctx.createLinearGradient(0, 0, 0, H); sg.addColorStop(0, '#e0f2fe'); sg.addColorStop(1, '#bae6fd');
+                ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 80, W, 6);
+                ctx.save(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(34, 96, W - 68, 652, 26); ctx.fill(); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 40, 102, W - 80, 640, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, W / 2, 748, 40);
+                drawHeadline(ctx, title, W / 2, 852, W - 110, 56, 44, '#0c4a6e');
+                ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 992, 380, 54, 27); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1028);
+            } else if (d === 19) {
+                // ১৯. সাইড স্ট্রিপ ডিজিটাল
+                ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 80, 80, H - 80);
+                ctx.fillStyle = '#dc2626'; ctx.fillRect(80, 80, 10, H - 80);
+                ctx.save(); ctx.translate(42, H / 2 + 40); ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 24px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText(`খবর বাকেরগঞ্জ • ${cat} • ${dateStr}`, 0, 0); ctx.restore();
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.save(); ctx.beginPath(); ctx.roundRect(112, 96, W - 144, 652, 18); ctx.clip();
+                drawFittedImage(ctx, activeCardImage, 112, 96, W - 144, 652, z, py); ctx.restore();
+                drawCircleLogoBadge(ctx, 580, 748, 40);
+                drawHeadline(ctx, title, 580, 852, W - 200, 56, 44, '#0f172a');
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(380, 992, 400, 54, 27); ctx.fill();
+                ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', 580, 1028);
+            } else {
+                // ২০. পোলারয়েড সফট ক্রিম ফ্রেম
+                ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+                drawWhiteHeaderStrip(ctx, W, 80, dateStr, cat);
+                ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 24;
+                ctx.beginPath(); ctx.roundRect(44, 96, W - 88, 920, 16); ctx.fill(); ctx.shadowBlur = 0;
+                drawFittedImage(ctx, activeCardImage, 66, 118, W - 132, 636, z, py);
+                drawCircleLogoBadge(ctx, W / 2, 754, 42);
+                drawHeadline(ctx, title, W / 2, 858, W - 180, 56, 42, '#1f2937');
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.roundRect(W / 2 - 190, 998, 380, 52, 12); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Hind Siliguri", sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('বিস্তারিত কমেন্টে..', W / 2, 1033);
             }
 
-            if (activeCardInsetImage && !isPaper) {
+            if (activeCardInsetImage) {
                 ctx.save(); ctx.beginPath(); ctx.arc(W-135, 530, 92, 0, Math.PI*2); ctx.clip();
                 ctx.drawImage(activeCardInsetImage, W-227, 438, 184, 184); ctx.restore();
                 ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(W-135, 530, 94, 0, Math.PI*2); ctx.stroke();
