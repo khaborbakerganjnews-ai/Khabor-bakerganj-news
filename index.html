@@ -48,6 +48,11 @@
             const btn = document.getElementById('pwa-install-btn');
             if (btn) btn.classList.add('hidden');
         });
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
     </script>
 </head>
 <body class="flex flex-col min-h-screen">
